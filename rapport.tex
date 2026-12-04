@@ -1,0 +1,614 @@
+\documentclass[11pt,a4paper]{report}
+
+% ------------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=1.5cm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage{tabularx}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=C,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none
+]{biblatex}
+\addbibresource{references.bib}
+
+% Personnalisation des chapitres
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{-20pt}%
+  {\parindent \z@ \raggedright
+    \normalfont
+    \Huge\bfseries \thechapter. #1\par
+    \nobreak
+    \vskip 20pt
+  }}
+\makeatother
+
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue,
+    pdftitle={Rapport de TP Supervision sécurité},
+    pdfauthor={Mathieu Cuvelier, Fiona Cuvilliez}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{PER Recherche}
+\rhead{Reverse engineering assisté par IA générative}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\lstdefinestyle{terminal}{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!8},
+    columns=fullflexible,
+    keepspaces=true
+}
+\lstset{style=terminal}
+
+% ------------------------------------------------------------------
+% Informations du rapport
+% ------------------------------------------------------------------
+\title{Etat de l'art : Reverse engineering assisté par IA générative}
+\author{Fiona Cuvilliez}
+\date{Année universitaire 2026--2027}
+
+\begin{document}
+
+% ------------------------------------------------------------------
+% Page de garde
+% ------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\Huge\bfseries Etat de l'art : Reverse engineering assisté par IA générative\par}
+    \vspace{1cm}
+    {\Large PER Recherche\par}
+    \vspace{4cm}
+    \includegraphics[width=0.95\textwidth]{assets/logos.pdf}\\[2cm]
+    \vspace{2cm}
+    {\large
+    \textbf{Étudiants :} Fiona Cuvilliez\\[0.4cm]
+    \textbf{Formation :} Cybersécurité\\[0.4cm]
+    \par}
+    {\large Semestre 1 2026/2027 \par}
+
+    \vfill
+    {\large \today\par}
+\end{titlepage}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+% ==================================================================
+\chapter{Qu'est-ce que le reverse engineering ?}
+
+\section{Les bases du reverse engineering}
+
+Le reverse engineering, également appelé rétro-ingénierie, est une démarche qui consiste à analyser un système existant afin d'en comprendre le fonctionnement interne, la structure et les mécanismes de conception. Dans le domaine logiciel, cette démarche vise notamment à étudier un programme à partir de ses fichiers exécutables, de ses bibliothèques ou de son comportement, lorsque son code source n'est pas disponible.
+Pour comprendre cette démarche, il est nécessaire de revenir sur les différentes étapes de la compilation.
+Lorsqu'un développeur écrit un programme en C++, il produit un ensemble d'instructions dans un langage de programmation compréhensible par un humain. Cependant, le processeur ne peut pas exécuter directement ce code source. Celui-ci doit être transformé en instructions machine, généralement à l'aide d'un compilateur.
+À l'issue de cette transformation, on obtient un fichier exécutable contenant notamment les instructions que le processeur pourra interpréter. Toutefois, la compilation entraîne généralement la perte de certaines informations présentes dans le code source initial, telles que les commentaires, les noms des variables locales ou encore une partie de la structure logique du programme.
+Le programme conserve son fonctionnement, mais sa compréhension devient beaucoup plus difficile pour un humain. C'est dans ce contexte qu'interviennent les outils de rétro-ingénierie.
+Parmi les principales techniques utilisées, on distingue le désassemblage et la décompilation. Le désassemblage consiste à traduire les instructions machine en instructions assembleur, un langage de plus bas niveau qui représente plus explicitement les opérations exécutées par le processeur.
+Bien que cette représentation soit plus lisible que les instructions machine, l'analyse de milliers d'instructions assembleur reste complexe. La décompilation permet alors de produire une représentation de plus haut niveau, souvent sous la forme d'un pseudo-code proche du langage C. Cette représentation facilite l'identification des fonctions, des conditions, des boucles et des structures de données.
+Parmi les outils couramment utilisés dans ce domaine, Ghidra constitue une solution particulièrement connue. Développé initialement par la National Security Agency (NSA), puis publié en open source, cet outil propose notamment des fonctionnalités de désassemblage, de décompilation et d'analyse du code.
+Il est important de préciser que la décompilation ne permet pas de retrouver exactement le code source original. En effet, les informations supprimées ou transformées lors de la compilation ne peuvent généralement pas être récupérées avec certitude. Le décompilateur produit donc une approximation du code initial, que le spécialiste doit interpréter et vérifier.
+L'analyse d'un programme peut également s'appuyer sur deux approches complémentaires :
+
+\begin{itemize}
+    \item \textbf{L'analyse statique :} elle consiste à examiner le programme sans l'exécuter, en étudiant notamment ses instructions, ses fonctions et ses structures de données.
+    \item \textbf{L'analyse dynamique :} elle consiste à exécuter le programme dans un environnement contrôlé afin d'observer son comportement, ses interactions avec le système et les données qu'il manipule.
+\end{itemize}
+
+En combinant ces deux approches, le spécialiste peut progressivement reconstruire une représentation du fonctionnement interne du logiciel.
+Dans le domaine de la cybersécurité, le reverse engineering est notamment utilisé pour analyser des logiciels malveillants. L'étude de leurs instructions et de leur comportement permet de comprendre leurs mécanismes, d'identifier les vulnérabilités qu'ils exploitent et de développer des moyens de détection ou de protection.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/schema.png}
+    \caption{Ingénierie et rétro-ingénierie}
+\end{figure}
+
+\section{Qu'est-ce que l'intelligence artificielle apporte au reverse engineering ?}
+
+L'analyse d'un programme compilé peut rapidement devenir une tâche particulièrement longue. Lorsqu'un spécialiste ouvre un exécutable dans un outil comme Ghidra, il peut être confronté à des milliers de fonctions dont les noms ont été supprimés ou remplacés par des identifiants peu explicites.
+La compréhension de ces fonctions repose traditionnellement sur l'expérience du spécialiste, qui doit examiner les instructions, identifier les appels de fonctions et formuler des hypothèses sur le rôle de chaque partie du programme.
+L'intelligence artificielle, et plus particulièrement les grands modèles de langage (Large Language Models ou LLM), peut assister ce travail d'analyse.
+Par exemple, un modèle peut recevoir le pseudo-code produit par un décompilateur et être sollicité pour expliquer le rôle d'une fonction, proposer des noms plus explicites ou identifier des relations possibles entre différentes parties du programme.
+Ces modèles peuvent également aider à repérer des structures de contrôle, à résumer le fonctionnement d'une fonction ou à suggérer des pistes d'analyse.
+L'utilisation d'agents IA permet d'aller plus loin en reliant un modèle de langage à des outils de rétro-ingénierie. Grâce à des interfaces comme le Model Context Protocol (MCP), un agent peut, lorsqu'il dispose des outils et des autorisations nécessaires, consulter des informations provenant d'un environnement d'analyse, explorer des fonctions et automatiser certaines opérations.
+L'IA ne remplace toutefois pas entièrement le spécialiste. Les résultats produits peuvent contenir des erreurs ou des interprétations incorrectes. Ils doivent donc être vérifiés à l'aide des instructions du programme, des résultats d'exécution et des connaissances du domaine.
+
+\section{L'automatisation de la reconstruction}
+
+Au-delà de l'assistance à l'analyse, l'intelligence artificielle peut également participer à l'automatisation de la reconstruction de logiciels.
+Un agent peut, par exemple, analyser une fonction, proposer une implémentation équivalente, compiler le code obtenu, puis comparer son comportement avec celui du programme original. Lorsque les résultats diffèrent, il peut utiliser les informations issues de cette comparaison pour corriger son implémentation et recommencer le processus.
+Cette approche repose sur une boucle itérative d'analyse, de reconstruction et de vérification. Elle permet d'automatiser une partie des tâches qui nécessitaient auparavant de nombreuses interventions manuelles.
+Un exemple récent de cette évolution est le projet LAS Recomp, publié en octobre 2026. Ce projet vise à réaliser une recompilation statique du remake de The Legend of Zelda: Link's Awakening, sorti sur Nintendo Switch en 2019, afin de permettre son exécution sous forme d'application native sur plusieurs plateformes, notamment Windows, macOS et Linux.
+Selon la documentation du projet, une grande partie du code, des outils, de la rétro-ingénierie et de la documentation a été produite avec Claude, utilisé via Claude Code, sous la direction, les tests et la supervision d'un développeur humain.
+La recompilation statique consiste ici à traduire à l'avance le code machine d'origine vers du code destiné à une autre architecture ou plateforme, plutôt que de l'exécuter directement dans un émulateur. Le projet nécessite cependant les fichiers du jeu original, qui ne sont pas distribués avec le code du projet.
+Cet exemple illustre une évolution importante : les agents IA ne se limitent plus à expliquer du code ou à assister ponctuellement un spécialiste. Ils peuvent également contribuer à des processus complexes de rétro-ingénierie et de reconstruction logicielle, en combinant analyse automatisée, génération de code et validation expérimentale.
+
+
+
+
+
+\chapter{Articles}
+
+\section{SoK: Potential and Challenges of Large Language Models for Reverse Engineering (2025)}
+
+Les grands modèles de langage (LLM) peuvent assister différentes tâches de rétro-ingénierie \cite{hu2025sok}. Dans leur article de type \emph{Systematization of Knowledge} (SoK), Hu et al. proposent une synthèse de la littérature consacrée à l'utilisation des LLM dans le domaine du reverse engineering. Leur étude analyse 44 travaux scientifiques et 18 projets open source, afin de caractériser les principales approches, leurs objectifs et leurs limites.
+
+L'objectif de cette étude est de fournir une vision structurée d'un domaine de recherche en pleine évolution. Les auteurs organisent les travaux selon plusieurs dimensions : l'objectif de la tâche, la représentation du programme analysé, la méthode employée, les stratégies d'évaluation et les caractéristiques des données utilisées.
+
+Les auteurs constatent que ce domaine connaît une croissance importante, mais qu'il reste caractérisé par une forte hétérogénéité des approches. Les travaux existants reposent principalement sur l'utilisation de modèles généralistes, sollicités par des techniques de prompting et appliqués à des représentations telles que le code décompilé. Les méthodes d'évaluation demeurent toutefois peu standardisées, ce qui rend difficile la comparaison des résultats et la reproductibilité des expériences.
+
+À partir de cette analyse, les auteurs identifient plusieurs axes de recherche, notamment l'amélioration de la fiabilité des explications générées, la mise en place de protocoles d'évaluation plus rigoureux, l'étude des risques liés aux usages détournés et le renforcement de la collaboration entre les communautés de la cybersécurité et du traitement automatique du langage naturel.
+
+Cette étude constitue ainsi une référence utile pour comprendre les principales tendances de l'utilisation des LLM en rétro-ingénierie, tout en mettant en évidence les limites méthodologiques et techniques qui freinent encore leur adoption.
+
+\subsection{Taxonomie des approches}
+
+La taxonomie proposée par Hu et al. permet de distinguer plusieurs dimensions complémentaires des systèmes de rétro-ingénierie assistés par LLM \cite{hu2025sok}.
+
+La première dimension concerne l'objectif poursuivi. Les travaux peuvent chercher à améliorer les performances d'une tâche existante, à rendre le programme plus interprétable, à découvrir de nouvelles propriétés ou à renforcer la robustesse des outils face à des situations difficiles.
+
+La deuxième dimension porte sur la représentation fournie au modèle. Les entrées peuvent être constituées d'octets bruts, d'instructions assembleur, de code décompilé ou d'informations structurées issues de l'analyse statique, telles que les graphes d'appels et les graphes de flot de contrôle.
+
+La troisième dimension concerne la méthode utilisée. Les approches recensées comprennent le prompting de modèles généralistes, le fine-tuning de modèles spécialisés, la génération augmentée par récupération de connaissances (RAG) et les systèmes agentiques capables d'interagir avec des outils de reverse engineering.
+
+Enfin, les stratégies d'évaluation varient selon les tâches. Certains travaux utilisent des métriques automatiques, tandis que d'autres reposent sur une comparaison avec le code source original ou sur une validation par des experts.
+
+Cette taxonomie met en évidence un point important : les performances d'un LLM ne dépendent pas uniquement de son architecture ou de sa taille, mais également de la représentation du programme, du contexte fourni et de la méthode d'évaluation.
+
+\subsection{Tendances observées dans la littérature}
+
+L'analyse du SoK met en évidence une forte concentration des recherches sur les tâches de performance et de compréhension du code. Les travaux portent notamment sur la décompilation, le renommage de fonctions et de variables, la récupération de types et l'analyse de comportements logiciels.
+
+Le code décompilé constitue la représentation la plus fréquemment étudiée. Il représente un compromis entre les instructions bas niveau, difficiles à interpréter directement par un LLM, et le code source, qui ne reflète pas toujours les conditions réelles du reverse engineering.
+
+Les approches de prompting sont également très présentes. Elles permettent d'exploiter rapidement les capacités des modèles généralistes sans nécessiter un entraînement spécialisé. Cependant, leurs résultats peuvent varier selon la formulation des instructions, la quantité de contexte et les informations fournies au modèle.
+
+Les méthodes fondées sur le fine-tuning, le RAG ou les agents intégrant des outils d'analyse constituent des pistes complémentaires. Elles permettent d'envisager des systèmes plus spécialisés et plus autonomes, mais nécessitent des données de qualité, des ressources supplémentaires et des mécanismes de vérification.
+
+\subsection{Travaux représentatifs de la littérature}
+
+Plusieurs travaux étudiés dans le SoK illustrent les principales directions de recherche. Le tableau~\ref{tab:llm-re} présente une sélection de contributions particulièrement pertinentes pour la compréhension et l'analyse de binaires.
+
+\begin{table}[htbp]
+\centering
+\caption{Travaux représentatifs sur les LLM pour la rétro-ingénierie}
+\label{tab:llm_reverse_engineering}
+\begin{tabular}{|p{3cm}|p{3cm}|p{7cm}|}
+\hline
+\textbf{Travail} & \textbf{Objectif} & \textbf{Contribution principale} \\
+\hline
+LLM4Decompile \cite{tan2024llm4decompile}
+& Décompilation
+& Utilisation de modèles de langage pour reconstruire du code source à partir de code décompilé. \\
+\hline
+DeGPT \cite{hu2024degpt}
+& Amélioration de la décompilation
+& Utilisation d'un LLM pour améliorer la qualité et la lisibilité du code produit par le décompilateur. \\
+\hline
+DisasLLM \cite{rong2024disasllm}
+& Désassemblage
+& Application des LLM à l'analyse et au désassemblage d'exécutables obfusqués. \\
+\hline
+SoK \cite{hu2025sok}
+& Synthèse de la littérature
+& Classification des approches, des objectifs et des défis liés à l'utilisation des LLM en rétro-ingénierie. \\
+\hline
+\end{tabular}
+\end{table}
+
+Ces travaux illustrent la diversité des usages des LLM en rétro-ingénierie. Certains cherchent à reconstruire du code source, tandis que d'autres se concentrent sur la lisibilité, la récupération de symboles ou l'assistance à l'analyste. Ils montrent également une évolution progressive vers des approches hybrides, dans lesquelles le LLM exploite les résultats d'outils d'analyse classiques.
+
+\subsection{Analyse critique et perspectives}
+
+L'analyse proposée par Hu et al. met en évidence plusieurs tendances importantes dans l'utilisation des grands modèles de langage pour le reverse engineering \cite{hu2025sok}. Tout d'abord, les travaux existants sont principalement orientés vers l'amélioration de tâches déjà établies, telles que la compréhension du code décompilé, la récupération de symboles ou l'automatisation de certaines opérations d'analyse. Les objectifs liés à la découverte de nouvelles connaissances et à l'amélioration de l'interprétabilité restent moins représentés.
+
+Les auteurs constatent également une forte concentration des recherches sur le code décompilé, qui constitue un compromis entre la complexité des représentations bas niveau et la facilité de traitement des représentations plus abstraites. Les approches utilisant directement les octets bruts ou des représentations proches du code source restent moins étudiées.
+
+Sur le plan méthodologique, le prompting de modèles généralistes constitue une approche dominante. Cette stratégie permet de tester rapidement les capacités des LLM, mais elle présente des limites en matière de fiabilité et de reproductibilité. Les méthodes reposant sur le fine-tuning, le RAG ou des agents intégrant des outils d'analyse offrent des possibilités d'automatisation plus avancées, mais nécessitent davantage de données, de ressources et de mécanismes de validation.
+
+Un autre constat important concerne l'évaluation des systèmes. Les travaux utilisent des métriques hétérogènes, souvent centrées sur la similarité du code ou la précision des prédictions. Or, ces mesures ne garantissent pas nécessairement que le programme reconstruit conserve son comportement original ou qu'un analyste puisse réellement mieux le comprendre. Les auteurs recommandent ainsi de combiner les métriques automatiques avec des validations par vérité terrain et des évaluations réalisées par des experts.
+
+Enfin, le SoK identifie plusieurs perspectives de recherche, notamment la création de benchmarks communs, l'amélioration de la robustesse face à l'obfuscation, la diversification des représentations analysées et le développement de méthodes plus accessibles et reproductibles.
+
+\subsection{Pistes expérimentales issues de l'état de l'art}
+
+Les limites identifiées dans le SoK et les travaux précédents permettent de dégager plusieurs questions expérimentales.
+
+\paragraph{Influence du contexte interprocédural.}
+Une première expérience consiste à comparer la compréhension d'une fonction lorsque le LLM reçoit uniquement son pseudo-code, puis lorsqu'il dispose également des noms ou des résumés des fonctions appelées. Cette étude permettrait de mesurer l'apport du contexte interprocédural sur la qualité des résumés, des noms proposés et de l'inférence des paramètres.
+
+\paragraph{Robustesse aux variations de compilation.}
+Une deuxième piste consiste à compiler les mêmes programmes avec différents compilateurs, niveaux d'optimisation et architectures. L'objectif serait de déterminer si les performances du modèle restent stables lorsque la représentation binaire change, alors que le comportement du programme demeure identique.
+
+\paragraph{Apport des outils d'analyse statique.}
+Une troisième expérience pourrait comparer un LLM utilisé seul à un LLM disposant de graphes d'appels, de graphes de flot de contrôle ou de résultats d'analyse de données. Cette comparaison permettrait d'évaluer si les informations structurées améliorent la précision et réduisent les hallucinations.
+
+\paragraph{Fiabilité des explications générées.}
+Enfin, il serait intéressant d'étudier la relation entre la confiance déclarée par le modèle et la correction réelle de ses explications. Les fonctions ambiguës ou partiellement analysables permettraient notamment de mesurer la capacité du modèle à reconnaître les limites de ses propres conclusions.
+
+Ces expériences pourraient contribuer à une évaluation plus rigoureuse des LLM en rétro-ingénierie, en dépassant les métriques de similarité textuelle pour s'intéresser à la correction sémantique, à la robustesse et à l'utilité réelle pour l'analyste.
+
+
+\chapter{Prise en main des outils de rétro-ingénierie}
+\section{Présentation de l'environnement d'expérimentation}
+Utiliser un agent IA pour assister le reverse engineering nécessite de disposer d'un environnement d'expérimentation adapté. 
+Dans le cadre de ce projet, nous avons choisi d'utiliser \href{https://ghidra-sre.org/}{Ghidra}, un outil open source développé par la National Security Agency (NSA) et publié sous licence Apache 2.0. 
+Ghidra offre des fonctionnalités avancées de désassemblage, de décompilation et d'analyse de binaires, ce qui en fait un choix pertinent pour nos expérimentations.
+
+\section{Premières expérimentations sur un programme simple}
+Le listing \ref{lst:password} présente un programme
+C simple permettant de vérifier un mot de passe.
+Ce programme servira de support pour les premières
+expérimentations avec Ghidra.
+
+\begin{lstlisting}[caption={Programme C de vérification d'un mot de passe}, label={lst:password}]
+#include <stdio.h>
+#include <string.h>
+
+int check_password(char *input) {
+    if (strcmp(input, "toto123") == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+int main() {
+    char buffer[32];
+    printf("Enter password: ");
+    scanf("%31s", buffer);
+    if (check_password(buffer)) {
+        printf("Access granted.\n");
+    } else {
+        printf("Access denied.\n");
+    }
+    return 0;
+}
+\end{lstlisting}
+
+Nous avons compilé ce programme avec l'option \texttt{-O0} pour désactiver les optimisations, afin de faciliter l'analyse.
+
+Maintenant, nous allons examiner le binaire généré à l'aide de Ghidra. 
+Après avoir importé le fichier exécutable dans Ghidra, nous le faisons analyser par l'outil. 
+Ghidra produit alors une représentation désassemblée du code, ainsi qu'une version décompilée qui tente de reconstruire le code source original.
+Nous pouvons observer que la fonction \texttt{check\_password} est identifiée, mais que son nom et celui de ses paramètres sont perdus. 
+En réanalisant le binaire, Ghidra nous propose une section décompilée qui ressemble au code source original, mais avec des noms de variables génériques.
+Nous pouvons également remarquer que le mot de passe "toto123" est présent en clair dans le binaire, ce qui constitue une vulnérabilité potentielle.
+
+\begin{figure}[H]
+    \centering
+     \includegraphics[width=1.0\textwidth]{assets/check_password.png}
+    \caption{Ghidra - Analyse de la fonction check\_password}
+\end{figure}
+
+
+
+\newpage
+
+\section{Étude de cas : rétro-ingénierie d'un crackme avec Ghidra}
+
+\subsection{Présentation du challenge}
+
+Nous avons analysé le crackme \textit{Find password}, disponible sur
+la plateforme Crackmes.one
+\footnote{\url{https://crackmes.one/crackme/64e91b92d931496abf9091e3}}.
+
+Ce challenge consiste à retrouver un mot de passe à partir d'un
+exécutable Linux x86-64, sans disposer de son code source.
+Il comporte notamment une transformation du mot de passe et un
+mécanisme d'anti-débogage utilisant \texttt{ptrace}.
+
+\subsection{Méthodologie d'analyse}
+
+\subsubsection{Importation et identification du binaire}
+
+Le binaire est importé dans Ghidra afin d'identifier son architecture
+et ses différentes fonctions. L'analyse automatique permet ensuite
+d'obtenir le désassemblage et le pseudo-code du programme.
+
+\subsubsection{Analyse de la fonction principale}
+
+Nous examinons la fonction \texttt{main} afin de comprendre le
+déroulement du programme. Nous identifions notamment les tableaux
+utilisés pour stocker les données, la récupération de l'entrée
+utilisateur et les conditions permettant de valider le mot de passe.
+
+L'analyse des appels de fonctions permet également de repérer
+la fonction chargée de transformer le mot de passe : \texttt{encrypt}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/crackme_main.png}
+    \caption{Analyse de la fonction principale dans Ghidra.}
+    \label{fig:crackme-main}
+\end{figure}
+
+
+\subsubsection{Analyse de la fonction de transformation}
+
+L'analyse de la fonction \texttt{encrypt}, présentée dans la
+figure~\ref{fig:crackme-password}, révèle une transformation
+simple des caractères.
+
+La fonction parcourt la chaîne passée en paramètre et ajoute
+10 à la valeur ASCII de chaque caractère. La transformation
+est effectuée directement dans la chaîne d'origine.
+
+On peut résumer cette opération par :
+\[
+    C_i = P_i + 10
+\]
+où $P_i$ représente le caractère initial et $C_i$ le caractère
+transformé.
+
+Pour retrouver le mot de passe, il suffit donc d'inverser
+cette opération :
+\[
+    P_i = C_i - 10
+\]
+
+Cette opération permet de retrouver la chaîne en clair à partir
+de la chaîne transformée.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/crackme_password.png}
+    \caption{Décompilation de la fonction \texttt{encrypt} dans Ghidra.}
+    \label{fig:crackme-password}
+\end{figure}
+
+
+\subsubsection{Récupération du mot de passe}
+
+Pour retrouver le mot de passe, il suffit donc d'appliquer
+l'opération inverse, c'est-à-dire ajouter 10 à chaque caractère.
+
+Le code suivant reproduit cette transformation inverse :
+
+\begin{lstlisting}[language=C, caption={Déchiffrement du mot de passe}, label={lst:password}]
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[] = "9J<q=^':h*#+Jh*9)#'+#>)'Bs";
+    int i = 0;
+    char res[sizeof(str)];
+
+    while (str[i] != '\0') {
+        res[i] = str[i] + 10;
+        i++;
+    }
+
+    res[i] = '\0';
+    printf("Decrypted password: %s\n", res);
+
+    return 0;
+}
+\end{lstlisting}
+
+L'exécution de ce programme permet de retrouver le mot de passe :
+
+\begin{center}
+    \texttt{CTF\{Gh1Dr4-4nD-5Tr4C3-15-H31L\}}
+\end{center}
+
+
+
+\subsubsection{Mécanisme anti-débogage}
+
+Le challenge utilise également la fonction Linux \texttt{ptrace},
+qui peut notamment servir à détecter la présence d'un débogueur.
+
+Ce mécanisme constitue une protection contre l'analyse dynamique.
+Son fonctionnement peut être étudié dans Ghidra en examinant
+l'appel à cette fonction et les conditions qui en dépendent.
+
+\subsection{Résultats et conclusion}
+
+L'analyse statique avec Ghidra a permis de comprendre la logique
+du programme et d'identifier la transformation appliquée au mot
+de passe. En inversant l'opération arithmétique, nous avons retrouvé
+le mot de passe attendu :
+\texttt{CTF\{Gh1Dr4-4nD-5Tr4C3-15-H31L\}}.
+
+Ce challenge nous a permis de mettre en pratique plusieurs
+fonctionnalités de Ghidra, notamment le décompilateur, l'analyse
+des fonctions et l'étude des opérations sur les chaînes de caractères.
+
+Il illustre également l'intérêt de la rétro-ingénierie statique
+pour retrouver des informations dissimulées dans un exécutable,
+sans avoir accès à son code source.
+
+\section{Deuxième approche avec GhidraMCP}
+Un serveur MCP (Model Context Protocol) permet à un agent IA d'interagir avec Ghidra.
+L'idée est de demander à l'agent de réaliser les actions suivantes :
+\begin{itemize}
+    \item Lister les fonctions.
+    \item Analyser \texttt{main}.
+    \item Décompiler \texttt{encrypt}.
+    \item Expliquer la transformation.
+    \item Retrouver le mot de passe sans lui donner la réponse.
+\end{itemize}
+
+
+\subsection{Installation et configuration de GhidraMCP}
+GhidraMCP permet de connecter Ghidra à un agent IA grâce au protocole MCP.
+Le projet est disponible sur GitHub :
+\url{https://github.com/bethington/ghidra-mcp}
+
+\subsubsection{Installation}
+L'installation nécessite deux composants :
+\begin{itemize}
+    \item L'extension GhidraMCP, à télécharger depuis les releases GitHub et à installer dans Ghidra via \texttt{File > Install Extensions}.
+    \item Le bridge Python, qui assure la communication entre Ghidra et Claude Desktop.
+\end{itemize}
+Le bridge est installé avec les commandes suivantes :
+\begin{lstlisting}[language=bash]
+brew install uv
+uv tool install https://github.com/bethington/ghidra-mcp/releases/download/v7.1.0/ghidra_mcp_bridge-7.1.0-py3-none-any.whl
+\end{lstlisting}
+
+\subsubsection{Connexion à Claude Desktop}
+Dans les paramètres de Claude Desktop, rubrique \texttt{Developer}, 
+il faut ouvrir le fichier \texttt{claude\_desktop\_config.json} et ajouter la configuration suivante :
+
+\begin{lstlisting}
+{
+  "mcpServers": {
+    "ghidra-mcp": {
+      "command": "/chemin/vers/bridge-mcp-ghidra"
+    }
+  }
+}
+\end{lstlisting}
+
+Le chemin de l'exécutable est obtenu avec la commande :
+
+\begin{lstlisting}[language=bash]
+which bridge-mcp-ghidra
+\end{lstlisting}
+
+Après avoir enregistré le fichier et redémarré Claude Desktop, les outils de Ghidra deviennent accessibles depuis Claude.
+
+\subsubsection{Vérification}
+La connexion avec l'extension GhidraMCP peut être vérifiée avec :
+
+\begin{lstlisting}[language=bash]
+curl http://127.0.0.1:8089/check_connection
+\end{lstlisting}
+Cette intégration permet à Claude d'interagir avec Ghidra pour lister les fonctions, décompiler le code et assister l'analyse du binaire.
+
+
+\begin{figure}[H]
+    \centering
+     \includegraphics[width=0.6\textwidth]{assets/connexion_mcp.png}
+    \caption{Schéma de connexion entre l'agent IA et Ghidra via MCP.}
+\end{figure}
+
+
+\subsection{Résultats de l'analyse}
+
+Claude a commencé par identifier les caractéristiques du binaire. Il s'agit d'un exécutable ELF 64 bits, destiné à Linux et compilé pour l'architecture x86-64.
+
+Il a ensuite identifié deux fonctions principales :
+\begin{itemize}
+    \item \texttt{main} : gère la saisie et la vérification du mot de passe.
+    \item \texttt{encrypt} : réalise la transformation de la saisie.
+\end{itemize}
+
+\subsection{Analyse de la protection anti-debugging}
+
+L'analyse de \texttt{main} a révélé la présence d'un appel à \texttt{ptrace(PTRACE\_TRACEME)}.
+
+Cet appel permet de détecter certaines situations de débogage. En cas d'échec, le programme affiche le message \texttt{Debugger Detected} et se termine.
+
+\subsection{Analyse de la fonction encrypt}
+
+Claude a identifié que la fonction \texttt{encrypt} soustrait 10 à chaque caractère de la chaîne saisie.
+
+La transformation peut être représentée ainsi :
+
+\[
+    encrypt(s[i]) = s[i] - 10
+\]
+
+Pour retrouver le mot de passe, il suffit donc d'effectuer l'opération inverse :
+
+\[
+    password[i] = secret[i] + 10
+\]
+
+Le secret est construit directement dans la fonction \texttt{main}, à partir de quatre constantes de 64 bits.
+
+\subsection{Récupération du mot de passe}
+
+À partir de ces constantes, Claude a reconstitué la chaîne attendue, puis appliqué l'opération inverse pour retrouver le mot de passe :
+
+\begin{center}
+\texttt{CTF\{Gh1Dr4-4nD-5Tr4C3-15-H31L\}}
+\end{center}
+
+\subsection{Vérification avec Python}
+
+Claude a également généré un script Python permettant de reproduire la transformation et de vérifier le résultat.
+
+Le script confirme que :
+
+\[
+    encrypt(password) = secret
+\]
+
+La validation est donc cohérente avec la comparaison effectuée par \texttt{strcmp} dans le programme.
+
+\subsection{Bilan}
+
+L'analyse a permis de retrouver le mot de passe sans exécuter le binaire. Claude a également identifié le mécanisme anti-debugging et expliqué la transformation utilisée.
+
+Une difficulté a toutefois été rencontrée : Ghidra ne renvoyait pas correctement le désassemblage de certaines fonctions. Claude a contourné cette difficulté en examinant directement les octets du programme.
+
+
+\printbibliography[
+    heading=bibintoc,
+    title={Bibliographie}
+]
+
+\end{document}
+
+% \begin{figure}[H]
+%     \centering
+%      \includegraphics[width=0.7\textwidth]{assets/UDP/udp_6.png}
+%     \caption{Scan UDP}
+% \end{figure}
+
+

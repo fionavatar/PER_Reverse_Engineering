@@ -1,0 +1,32 @@
+% Schéma : ingénierie et rétro-ingénierie
+% À inclure avec \input{schema_RE} dans une figure.
+% Préambule requis : \usepackage{tikz}
+%                    \usetikzlibrary{arrows.meta,positioning}
+\begin{tikzpicture}[
+    every node/.style={font=\small},
+    boite/.style={rectangle, rounded corners=3pt, minimum width=2.5cm, minimum height=2.6cm,
+                  text width=2.3cm, align=center, draw=black!40, thick},
+    sens/.style={-{Stealth[length=2.2mm]}, very thick, violet!80!blue},
+    inverse/.style={-{Stealth[length=2.2mm]}, very thick, red!70!black},
+    lbl/.style={font=\scriptsize, inner sep=1.5pt}
+]
+  % Boîtes
+  \node[boite, fill=blue!20]   (A) at (0,0)    {Code source};
+  \node[boite, fill=cyan!20]   (B) at (4.7,0)  {Code\\assembleur};
+  \node[boite, fill=green!25]  (C) at (9.4,0)  {Binaire};
+  \node[boite, fill=orange!25] (D) at (14.1,0) {Comportement observé};
+
+  % Ingénierie (sens normal)
+  \draw[sens] ([yshift=4mm]A.east) -- node[lbl, above] {compiler}  ([yshift=4mm]B.west);
+  \draw[sens] ([yshift=4mm]B.east) -- node[lbl, above] {assembler} ([yshift=4mm]C.west);
+  \draw[sens] ([yshift=4mm]C.east) -- node[lbl, above] {exécuter}  ([yshift=4mm]D.west);
+
+  % Rétro-ingénierie (sens inverse)
+  \draw[inverse, dashed] ([yshift=-4mm]B.west) -- node[lbl, below, align=center] {décompiler\\ (approximatif)} ([yshift=-4mm]A.east);
+  \draw[inverse] ([yshift=-4mm]C.west) -- node[lbl, below] {désassembler} ([yshift=-4mm]B.east);
+  \draw[inverse] ([yshift=-4mm]D.west) -- node[lbl, below] {observer}     ([yshift=-4mm]C.east);
+
+  % Grands arcs
+  \draw[sens]    (A.north) to[bend left=22] node[above=2pt, violet!80!blue, font=\bfseries] {Ingénierie} (D.north);
+  \draw[inverse] (D.south) to[bend left=22] node[below=2pt, red!70!black, font=\bfseries] {Rétro-ingénierie} (A.south);
+\end{tikzpicture}
