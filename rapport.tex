@@ -629,6 +629,39 @@ Afin de connecter Ghidra à OpenCode, il faut modifier le fichier \texttt{~/.con
 }
 \end{lstlisting}
 
+Choix du LLM local : Ollama propose plusieurs modèles, dont certains sont optimisés pour le code et la rétro-ingénierie. 
+Il est recommandé de sélectionner un modèle adapté à l'analyse de binaires et à la génération de code.
+Cependant, certains modèles peuvent nécessiter des ressources importantes, il est donc conseillé de vérifier la compatibilité avec la machine utilisée.
+Ici nous avons choisi le modèle \texttt{qwen3.5:9b} d'une taille d'environ 10 Go, qui offre un bon compromis entre performance et consommation de ressources.
+Afin d'être certains que le modèle puisse correctement utiliser GhidraMCP, il faut augmenter la taille du contexte disponible pour le modèle.
+En effet, les modèles de langage ont une limite sur la quantité d'informations qu'ils peuvent traiter simultanément. 
+Pour des tâches complexes comme l'analyse de binaires, il est souvent nécessaire d'augmenter cette limite afin de permettre au modèle de conserver suffisamment de contexte pour effectuer des analyses précises.
+Dans notre cas, la fenêtre de contexte contient en même temps :
+\begin{itemize}
+    \item le prompt système d'OpenCode ;
+    \item la description de chaque outil, dont ceux de GhidraMCP ;
+    \item l'historique de la conversation ;
+    \item les résultats des outils, comme du code décompilé ou des octets lus en mémoire.
+\end{itemize}
+
+Nous avons donc choisi d'augmenter la taille du contexte à 16 000 tokens au lieu de la valeur par défaut de 4 096, ce qui permet de conserver une quantité suffisante d'informations pour l'analyse.
+Pour cela, il faut effectuer la commande suivante dans le terminal :
+\begin{lstlisting}[language=bash]
+cat > Modelfile << 'EOF'
+FROM NOM_DU_MODELE
+PARAMETER num_ctx 16384
+EOF
+ollama create NOUVEAU_NOM_DU_MODELE -f Modelfile
+\end{lstlisting}
+
+Nous devons également mettre à jour le fichier \texttt{~/.config/opencode/config.json} pour indiquer le nouveau modèle avec la taille de contexte augmentée :
+\begin{lstlisting}
+{
+"models": { "NOUVEAU_NOM_DU_MODELE": { "name": "NOUVEAU_NOM_DU_MODELE", "tool_call": true } },
+...
+"model": "ollama/NOUVEAU_NOM_DU_MODELE"
+}
+\end{lstlisting}
 
 \printbibliography[
     heading=bibintoc,
