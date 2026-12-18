@@ -1,0 +1,235 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{hu2025sok}{misc}{}{}
+      \name{author}{5}{}{%
+        {{hash=e0f8c0fe79aaf38ea08749f42d4dfcc7}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Xinyu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=a71bc2016f88b4bd63613fb8ab6381f3}{%
+           family={Fu},
+           familyi={F\bibinitperiod},
+           given={Zhiwei},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=3ee2f41b2abfd6cd03ae303485af153d}{%
+           family={Xie},
+           familyi={X\bibinitperiod},
+           given={Shaocong},
+           giveni={S\bibinitperiod}}}%
+        {{hash=8ffc34b96bc19cabae05ce124cc96833}{%
+           family={Ding},
+           familyi={D\bibinitperiod},
+           given={Steven\bibnamedelimb H.\bibnamedelimi H.},
+           giveni={S\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=ee3d871efc838d48460063dc71c9fd15}{%
+           family={Charland},
+           familyi={C\bibinitperiod},
+           given={Philippe},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{8c9cb159fb83ae88a8caf95be7bef4e8}
+      \strng{fullhash}{c174ba8394be03c1452839c566b4b500}
+      \strng{fullhashraw}{c174ba8394be03c1452839c566b4b500}
+      \strng{bibnamehash}{8c9cb159fb83ae88a8caf95be7bef4e8}
+      \strng{authorbibnamehash}{8c9cb159fb83ae88a8caf95be7bef4e8}
+      \strng{authornamehash}{8c9cb159fb83ae88a8caf95be7bef4e8}
+      \strng{authorfullhash}{c174ba8394be03c1452839c566b4b500}
+      \strng{authorfullhashraw}{c174ba8394be03c1452839c566b4b500}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CR}
+      \field{eprinttype}{arXiv}
+      \field{title}{{SoK: Potentials and Challenges of Large Language Models for Reverse Engineering}}
+      \field{year}{2025}
+      \verb{eprint}
+      \verb 2509.21821
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2509.21821
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2509.21821
+      \endverb
+    \endentry
+    \entry{tan2024llm4decompile}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=f1f5f0a7d51a47d39596972642fc0440}{%
+           family={Tan},
+           familyi={T\bibinitperiod},
+           given={Hanzhuo},
+           giveni={H\bibinitperiod}}}%
+        {{hash=d94a3102fa335669bf02a798d345ccb7}{%
+           family={Luo},
+           familyi={L\bibinitperiod},
+           given={Qi},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=bcdd73174e26b44169c10e9083e72469}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jing},
+           giveni={J\bibinitperiod}}}%
+        {{hash=84852938a502950c6455df5b6690b060}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yuqun},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computational Linguistics}%
+      }
+      \strng{namehash}{05e81e49b1dce05d5fbefa3fc7bbf519}
+      \strng{fullhash}{f32ee58b64d451ecd42615da85d1f43a}
+      \strng{fullhashraw}{f32ee58b64d451ecd42615da85d1f43a}
+      \strng{bibnamehash}{05e81e49b1dce05d5fbefa3fc7bbf519}
+      \strng{authorbibnamehash}{05e81e49b1dce05d5fbefa3fc7bbf519}
+      \strng{authornamehash}{05e81e49b1dce05d5fbefa3fc7bbf519}
+      \strng{authorfullhash}{f32ee58b64d451ecd42615da85d1f43a}
+      \strng{authorfullhashraw}{f32ee58b64d451ecd42615da85d1f43a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing}
+      \field{title}{{LLM4Decompile: Decompiling Binary Code with Large Language Models}}
+      \field{year}{2024}
+      \field{pages}{3473\bibrangedash 3487}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.18653/v1/2024.emnlp-main.203
+      \endverb
+      \verb{urlraw}
+      \verb https://aclanthology.org/2024.emnlp-main.203/
+      \endverb
+      \verb{url}
+      \verb https://aclanthology.org/2024.emnlp-main.203/
+      \endverb
+    \endentry
+    \entry{hu2024degpt}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=c084db58407b7a953805cff730be2a1c}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Peiwei},
+           giveni={P\bibinitperiod}}}%
+        {{hash=dbc68548306f3e04eb9a66fbf7ccd291}{%
+           family={Liang},
+           familyi={L\bibinitperiod},
+           given={Ruigang},
+           giveni={R\bibinitperiod}}}%
+        {{hash=ee3f7d7b96add98106db907e189d6c13}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Kai},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{f28fbf3a9c197d7c4cba2b08214bd9fa}
+      \strng{fullhash}{f28fbf3a9c197d7c4cba2b08214bd9fa}
+      \strng{fullhashraw}{f28fbf3a9c197d7c4cba2b08214bd9fa}
+      \strng{bibnamehash}{f28fbf3a9c197d7c4cba2b08214bd9fa}
+      \strng{authorbibnamehash}{f28fbf3a9c197d7c4cba2b08214bd9fa}
+      \strng{authornamehash}{f28fbf3a9c197d7c4cba2b08214bd9fa}
+      \strng{authorfullhash}{f28fbf3a9c197d7c4cba2b08214bd9fa}
+      \strng{authorfullhashraw}{f28fbf3a9c197d7c4cba2b08214bd9fa}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Network and Distributed System Security Symposium}
+      \field{title}{{DeGPT: Optimizing Decompiler Output with LLM}}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.14722/ndss.2024.24401
+      \endverb
+      \verb{urlraw}
+      \verb https://www.ndss-symposium.org/ndss-paper/degpt-optimizing-decompiler-output-with-llm/
+      \endverb
+      \verb{url}
+      \verb https://www.ndss-symposium.org/ndss-paper/degpt-optimizing-decompiler-output-with-llm/
+      \endverb
+    \endentry
+    \entry{rong2024disasllm}{misc}{}{}
+      \name{author}{7}{}{%
+        {{hash=8a3e37de7026fa930b6097b0cdf18511}{%
+           family={Rong},
+           familyi={R\bibinitperiod},
+           given={Huanyao},
+           giveni={H\bibinitperiod}}}%
+        {{hash=cf93effa53a7f28461fd5ad7506d229c}{%
+           family={Duan},
+           familyi={D\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=df428416bb33b1ea50cc8131fd7dd043}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Hang},
+           giveni={H\bibinitperiod}}}%
+        {{hash=3458cd1c70f73bfd22ae3e41ff50f362}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={XiaoFeng},
+           giveni={X\bibinitperiod}}}%
+        {{hash=fc61f93dad184e19dbc61b020be450f5}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Hongbo},
+           giveni={H\bibinitperiod}}}%
+        {{hash=0f01fd9e8d189459a9c6f8ddf2d064e7}{%
+           family={Duan},
+           familyi={D\bibinitperiod},
+           given={Shengchen},
+           giveni={S\bibinitperiod}}}%
+        {{hash=2f2bb9422125d3f4e6a018760477a75e}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Shen},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{00bfc75e4771f5fad438a01a8fc3b595}
+      \strng{fullhash}{b9ef07c471b544fc125a8d65996a3e0a}
+      \strng{fullhashraw}{b9ef07c471b544fc125a8d65996a3e0a}
+      \strng{bibnamehash}{00bfc75e4771f5fad438a01a8fc3b595}
+      \strng{authorbibnamehash}{00bfc75e4771f5fad438a01a8fc3b595}
+      \strng{authornamehash}{00bfc75e4771f5fad438a01a8fc3b595}
+      \strng{authorfullhash}{b9ef07c471b544fc125a8d65996a3e0a}
+      \strng{authorfullhashraw}{b9ef07c471b544fc125a8d65996a3e0a}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Article disponible en ligne}
+      \field{title}{{DisasLLM: Disassembling Obfuscated Executables with LLM}}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://null1024-ws.github.io/pubs/DISASLLM.pdf
+      \endverb
+      \verb{url}
+      \verb https://null1024-ws.github.io/pubs/DISASLLM.pdf
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

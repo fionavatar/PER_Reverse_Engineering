@@ -598,6 +598,38 @@ L'analyse a permis de retrouver le mot de passe sans exécuter le binaire. Claud
 Une difficulté a toutefois été rencontrée : Ghidra ne renvoyait pas correctement le désassemblage de certaines fonctions. Claude a contourné cette difficulté en examinant directement les octets du programme.
 
 
+\newpage
+
+\section{OpenCode + Ollama}
+
+Cette section présente la mise en place d'un assistant IA \emph{local} pour
+le reverse engineering : Ollama exécute le modèle sur la machine, OpenCode
+fournit l'agent, et GhidraMCP lui donne accès à Ghidra. La procédure s'appuie
+sur l'article
+\href{https://medium.com/@hannsflip/from-zero-to-local-ai-running-opencode-with-ollama-on-your-machine-8a12cc4f551e}{\emph{From Zero to Local AI: Running OpenCode with Ollama on Your Machine}}.
+Cette approche offre l'avantage de ne pas dépendre d'une connexion Internet et de préserver la confidentialité des données analysées.
+
+\paragraph{Architecture.}
+Modèle (Ollama) $\leftrightarrow$ agent (OpenCode) $\leftrightarrow$ GhidraMCP
+$\leftrightarrow$ Ghidra .
+
+\subsection{Mise en place de l'environnement}
+
+Afin de connecter Ghidra à OpenCode, il faut modifier le fichier \texttt{~/.config/opencode/opencode.json} pour y ajouter la configuration du serveur MCP de GhidraMCP :
+\begin{lstlisting}
+{
+  "mcp": {
+    "servers": {
+      "ghidra": {
+        "type": "local",
+        "command": ["/chemin/vers/bridge-mcp-ghidra"]
+      }
+    }
+  }
+}
+\end{lstlisting}
+
+
 \printbibliography[
     heading=bibintoc,
     title={Bibliographie}
